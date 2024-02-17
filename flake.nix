@@ -19,7 +19,7 @@
           uvicorn
           python-lsp-server
         ];
-        version = builtins.substring 0 8 self.lastModifiedDate;
+        version = self.rev or self.dirtyShortDev or "dirty-inputs";
       in
     {
       packages = {

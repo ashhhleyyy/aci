@@ -1,1 +1,1 @@
-this.SERVER_URL = 'http://localhost:8000';
+this.SERVER_URL = 'https://aci-api.ashhhleyyy.dev';

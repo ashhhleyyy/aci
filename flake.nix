@@ -32,7 +32,7 @@
 
         docker = pkgs.dockerTools.buildLayeredImage {
           name = self.packages.${system}.default.pname;
-          tag = version;
+          tag = "latest";
           contents = [ self.packages.${system}.default pkgs.busybox ];
           config = {
             Cmd = [ "/bin/app.py" ];

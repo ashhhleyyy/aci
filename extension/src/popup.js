@@ -1,0 +1,53 @@
+(async function() {
+    const root = document.querySelector('#root');
+
+    function codeTable(codes) {
+        const table = document.createElement('table');
+        table.innerHTML = '<thead><tr><td>Code</td><td>Score</td></tr></thead>';
+        const body = document.createElement('tbody');
+        for (const { code, score } of codes) {
+            const row = document.createElement('tr');
+            const codeEle = document.createElement('td');
+            codeEle.innerText = code;
+            row.appendChild(codeEle);
+            const scoreEle = document.createElement('td');
+            scoreEle.innerText = score.toString();
+            row.appendChild(scoreEle);
+            body.appendChild(row);
+        }
+        table.appendChild(body);
+        return table;
+    }
+    function dataRow(label, value) {
+        const ele = document.createElement('p');
+        ele.innerText = value;
+        const labelEle = document.createElement('b');
+        labelEle.innerText = label + ': ';
+        ele.insertBefore(labelEle, ele.firstChild);
+        return ele;
+    }
+    function activityEle(activity) {
+        const root = document.createElement('div');
+        const title = document.createElement('h2');
+        title.innerText = activity.activity;
+        root.appendChild(title);
+        const details = document.createElement('p');
+        details.innerHTML += dataRow('Time', activity.time).innerHTML;
+        details.innerHTML += '<br>';
+        details.innerHTML += dataRow('Location', activity.space).innerHTML;
+        root.appendChild(details);
+        root.appendChild(codeTable(activity.codes));
+        return root;
+    }
+
+    const res = await fetch(SERVER_URL + '/api/codes');
+    if (!res.ok) {
+        // TODO: Handle error
+        return;
+    }
+    const { activities } = await res.json();
+    activities.sort(activity => activity.time);
+    for (const activity of activities) {
+        root.appendChild(activityEle(activity));
+    }
+})();

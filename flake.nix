@@ -19,8 +19,27 @@
           uvicorn
           python-lsp-server
         ];
+        version = builtins.substring 0 8 self.lastModifiedDate;
       in
     {
+      packages = {
+        default = pkgs.python311Packages.buildPythonApplication {
+          pname = "aci-backend";
+          inherit version;
+          propagatedBuildInputs = dependencies pkgs.python311Packages;
+          src = ./backend;
+        };
+
+        docker = pkgs.dockerTools.buildLayeredImage {
+          name = self.packages.${system}.default.pname;
+          tag = version;
+          contents = [ self.packages.${system}.default pkgs.busybox ];
+          config = {
+            Cmd = [ "/bin/app.py" ];
+            WorkingDir = "/state";
+          };
+        };
+      };
       devShells.default = pkgs.mkShell {
         nativeBuildInputs = with pkgs; [
           (python311.withPackages devDependencies)

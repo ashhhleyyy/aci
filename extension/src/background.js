@@ -2,17 +2,19 @@ console.log('i am a background script');
 
 const datastore = new Map();
 
-function attachActivityDetails(activityId, date, time, name) {
+function attachActivityDetails(activityId, date, time, name, space) {
     if (datastore.has(activityId)) {
         const activity = datastore.get(activityId);
         activity.name = name;
         activity.date = date;
         activity.time = time;
+        activity.space = space;
     } else {
         datastore.set(activityId, {
             date,
             time,
             name,
+            space,
             code: null,
         });
     }
@@ -31,7 +33,7 @@ function interceptSubmit(details) {
         return;
     }
     const activity = datastore.get(activityId);
-    if (!activity.date || !activity.time || !activity.name || !activity.code) {
+    if (!activity.date || !activity.time || !activity.name || !activity.space || !activity.code) {
         console.error('we do not have all the information about the activity', activityId);
         return;
     }
@@ -63,8 +65,18 @@ function interceptCode(details) {
             date: null,
             time: null,
             name: null,
+            space: null,
             code,
         });
+    }
+}
+
+function handleMessage(message) {
+    if (message['type'] === 'link-activity-details') {
+        const { activityId, date, time, name, space } = message;
+        attachActivityDetails(activityId, date, time, name, space);
+    } else {
+        console.warn('recieved unknown message:', message);
     }
 }
 
@@ -74,3 +86,5 @@ browser.webRequest.onBeforeRequest.addListener(interceptCode, {
 browser.webRequest.onCompleted.addListener(interceptSubmit, {
     urls: ['https://checkin.york.ac.uk/api/selfregistration/*/present'],
 });
+
+browser.runtime.onMessage.addListener()

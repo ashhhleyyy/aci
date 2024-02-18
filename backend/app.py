@@ -56,7 +56,7 @@ def current_codes(db: sqlite3.Cursor=Depends(get_db)):
             'codes': codes,
         })
     return {
-        'activities': ret * 30,
+        'activities': ret,
     }
 
 if __name__ == '__main__':

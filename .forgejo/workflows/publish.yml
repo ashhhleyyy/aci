@@ -18,7 +18,9 @@ jobs:
         run: "nix --extra-experimental-features 'nix-command,flakes' build .#docker"
       - name: Log into registry
         run: "nix shell nixpkgs#crane --command crane auth login git.ashhhleyyy.dev -u ${{github.actor}} -p ${{secrets.GITHUB_TOKEN}}"
+      - name: Decompress tar.gz
+        run: "gunzip -c result > /tmp/aci.tar"
       - name: Push image (latest)
-        run: "nix shell nixpkgs#crane --command crane push result git.ashhhleyyy.dev/ash/aci:latest"
+        run: "nix shell nixpkgs#crane --command crane push /tmp/aci.tar git.ashhhleyyy.dev/ash/aci:latest"
       - name: Push image
-        run: "nix shell nixpkgs#crane --command crane push result git.ashhhleyyy.dev/ash/aci:${{github.sha}}"
+        run: "nix shell nixpkgs#crane --command crane push /tmp/aci.tar git.ashhhleyyy.dev/ash/aci:${{github.sha}}"

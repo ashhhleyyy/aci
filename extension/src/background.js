@@ -39,7 +39,23 @@ function interceptSubmit(details) {
     }
 
     console.log('request for activity', activityId, 'the code', code, 'was', codeCorrect ? 'correct' : 'incorrect');
-    // TODO: Send data to server.
+
+    const query = new URLSearchParams({
+        date: activity.date,
+        time: activity.time,
+        activity: activity.name,
+        space: activity.space,
+    });
+
+    fetch('https://aci-api.ashhhleyyy.dev/api/codes?' + query, {
+        headers: {
+            'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+            code: activity.code,
+            success: codeCorrect,
+        }),
+    }).then(res => console.log('submitted code: ', res)).error(e => console.error('failed to submit code', e'));
 }
 
 function interceptCode(details) {

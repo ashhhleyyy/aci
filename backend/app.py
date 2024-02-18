@@ -61,4 +61,4 @@ def current_codes(db: sqlite3.Cursor=Depends(get_db)):
 
 if __name__ == '__main__':
     run_migrations()
-    uvicorn.run(app)
+    uvicorn.run(app, host='0.0.0.0')

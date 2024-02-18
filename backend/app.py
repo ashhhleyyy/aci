@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
 from aci.db import get_db
+from aci.migrate import run_migrations
 from aci.models import CodeSubmission
 from aci import utils
 
@@ -59,4 +60,5 @@ def current_codes(db: sqlite3.Cursor=Depends(get_db)):
     }
 
 if __name__ == '__main__':
+    run_migrations()
     uvicorn.run(app)

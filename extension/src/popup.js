@@ -3,11 +3,15 @@
 
     function codeTable(codes) {
         const table = document.createElement('table');
-        table.innerHTML = '<thead><tr><td>Code</td><td>Score</td></tr></thead>';
+        table.innerHTML = '<thead><tr><th>Code</th><th>Score</th></tr></thead>';
         const body = document.createElement('tbody');
         for (const { code, score } of codes) {
             const row = document.createElement('tr');
             const codeEle = document.createElement('td');
+            if (score <= 0) {
+                row.classList.add('code-bad');
+                codeEle.classList.add('code-bad');
+            }
             codeEle.innerText = code;
             row.appendChild(codeEle);
             const scoreEle = document.createElement('td');

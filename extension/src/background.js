@@ -103,4 +103,4 @@ browser.webRequest.onCompleted.addListener(interceptSubmit, {
     urls: ['https://checkin.york.ac.uk/api/selfregistration/*/present'],
 });
 
-browser.runtime.onMessage.addListener()
+browser.runtime.onMessage.addListener(handleMessage)

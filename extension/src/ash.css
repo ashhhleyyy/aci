@@ -239,3 +239,16 @@ tr.code-bad {
 td.code-bad {
     text-decoration: line-through;
 }
+
+.error {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+}
+
+.error::before {
+    content: "! ";
+    color: red;
+    font-weight: 900;
+    font-size: 2em;
+}

@@ -44,14 +44,34 @@
         return root;
     }
 
-    const res = await fetch(SERVER_URL + '/api/codes');
+    function message(message, error = false) {
+        const ele = document.createElement('p');
+        if (error) {
+            ele.classList.add('error');
+            const s = document.createElement('span');
+            s.innerText = message;
+            ele.appendChild(s);
+        } else {
+            ele.innerText = message;
+        }
+        root.appendChild(ele);
+    }
+
+    const res = await fetch(SERVER_URL + '/api/codes').catch((e) => {
+        message(`Something went wrong: ` + e);
+        console.error(e);
+    });
     if (!res.ok) {
-        // TODO: Handle error
+        message('Server returned error code ' + res.status + ': ' + res.statusText, true);
         return;
     }
     const { activities } = await res.json();
-    activities.sort(activity => activity.time);
-    for (const activity of activities) {
-        root.appendChild(activityEle(activity));
+    if (activities.length === 0) {
+        message('No codes are available right now :/');
+    } else {
+        activities.sort(activity => activity.time);
+        for (const activity of activities) {
+            root.appendChild(activityEle(activity));
+        }
     }
 })();

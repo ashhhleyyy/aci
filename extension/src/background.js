@@ -38,7 +38,7 @@ function interceptSubmit(details) {
         return;
     }
 
-    console.log('request for activity', activityId, 'the code', code, 'was', codeCorrect ? 'correct' : 'incorrect');
+    console.log('request for activity', activityId, 'the code', activity.code, 'was', codeCorrect ? 'correct' : 'incorrect');
 
     const query = new URLSearchParams({
         date: activity.date,

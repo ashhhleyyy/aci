@@ -55,7 +55,7 @@ function interceptSubmit(details) {
             code: activity.code,
             success: codeCorrect,
         }),
-    }).then(res => console.log('submitted code: ', res)).error(e => console.error('failed to submit code', e'));
+    }).then(res => console.log('submitted code: ', res)).error(e => console.error('failed to submit code', e));
 }
 
 function interceptCode(details) {

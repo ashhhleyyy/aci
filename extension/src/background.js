@@ -48,6 +48,7 @@ function interceptSubmit(details) {
     });
 
     fetch('https://aci-api.ashhhleyyy.dev/api/codes?' + query, {
+        method: 'POST',
         headers: {
             'content-type': 'application/json',
         },

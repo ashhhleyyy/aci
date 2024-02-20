@@ -17,7 +17,7 @@ jobs:
       - name: Build extension
         runs: ./build-ext.sh
       - name: Upload extension
-        actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: aci-ext.zip
           path: aci-ext.zip

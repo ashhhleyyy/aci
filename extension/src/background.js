@@ -88,10 +88,19 @@ function interceptCode(details) {
     }
 }
 
-function handleMessage(message) {
+function handleMessage(message, sender) {
     if (message['type'] === 'link-activity-details') {
         const { activityId, date, time, name, space } = message;
         attachActivityDetails(activityId, date, time, name, space);
+    } else if (message['type'] === 'create-popup') {
+        const create = message['create'];
+        create.url += '&tabId=' + sender.tab.id;
+        browser.windows.create(create);
+    } else if (message['type'] === 'autofill-code') {
+        browser.tabs.sendMessage(message['tabId'], {
+            type: 'autofill-code',
+            code: message['code'],
+        });
     } else {
         console.warn('recieved unknown message:', message);
     }

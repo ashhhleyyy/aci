@@ -8,6 +8,8 @@
     --error: orange;
     --accent: #f9027a;
     --accent-dim: hsl(331, 50%, 49%);
+    --confirm: #82f1b1;
+    --warning: #fb7185;
 }
 
 body {
@@ -251,4 +253,39 @@ td.code-bad {
     color: red;
     font-weight: 900;
     font-size: 2em;
+}
+
+.button-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 8px;
+    padding: 8px;
+}
+
+.button-container .button {
+    flex: 1;
+}
+
+.button {
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: initial;
+    color: black;
+    transition: filter 200ms ease;
+    vertical-align: middle;
+}
+
+.button.confirm {
+    background-color: var(--confirm);
+}
+
+.button.warning {
+    background-color: var(--warning);
 }

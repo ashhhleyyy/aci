@@ -40,8 +40,37 @@
         details.innerHTML += '<br>';
         details.innerHTML += dataRow('Location', activity.space).innerHTML;
         root.appendChild(details);
+        activity.codes.sort(code => -code.score);
         root.appendChild(codeTable(activity.codes));
         return root;
+    }
+
+    function simpleButton(text, clickHandler, type) {
+        const button = document.createElement('button');
+        button.onclick = clickHandler;
+        button.classList.add('button');
+        button.classList.add(type);
+        button.innerText = text;
+        return button;
+    }
+
+    function submitButtons(code, tabId) {
+        const buttonContainer = document.createElement('div');
+        buttonContainer.classList.add('button-container');
+        const cancelButton = simpleButton('Cancel', function() {
+            window.close();
+        }, 'warning');
+        const submitButton = simpleButton(`Autofill ${code}`, function () {
+            browser.runtime.sendMessage({
+                type: 'autofill-code',
+                code,
+                tabId,
+            });
+            window.close();
+        }, 'confirm');
+        buttonContainer.appendChild(cancelButton);
+        buttonContainer.appendChild(submitButton);
+        return buttonContainer;
     }
 
     function message(message, error = false) {
@@ -57,21 +86,45 @@
         root.appendChild(ele);
     }
 
-    const res = await fetch(SERVER_URL + '/api/codes').catch((e) => {
-        message(`Something went wrong: ` + e);
-        console.error(e);
-    });
-    if (!res.ok) {
-        message('Server returned error code ' + res.status + ': ' + res.statusText, true);
-        return;
-    }
-    const { activities } = await res.json();
-    if (activities.length === 0) {
-        message('No codes are available right now :/');
-    } else {
-        activities.sort(activity => activity.time);
-        for (const activity of activities) {
+    if (window.location.hash.length >= 2) {
+        const query = window.location.hash.substring(1);
+        const queryParams = new URLSearchParams(query);
+        const res = await fetch(SERVER_URL + '/api/codes/query?' + query).catch((e) => {
+            message(`Something went wrong: ${e}`);
+            console.error(e);
+        });
+        if (!res.ok) {
+            message('Server returned error code ' + res.status + ': ' + res.statusText, true);
+            return;
+        }
+        const activity = await res.json();
+        if (activity.codes.length === 0) {
+            message('No codes are available right now :/');
+        } else {
             root.appendChild(activityEle(activity));
+
+            const topCode = activity.codes[0];
+            if (topCode.score >= -1) {
+                root.appendChild(submitButtons(topCode.code, parseInt(queryParams.get('tabId'))));
+            }
+        }
+    } else {
+        const res = await fetch(SERVER_URL + '/api/codes').catch((e) => {
+            message(`Something went wrong: ${e}`);
+            console.error(e);
+        });
+        if (!res.ok) {
+            message('Server returned error code ' + res.status + ': ' + res.statusText, true);
+            return;
+        }
+        const { activities } = await res.json();
+        if (activities.length === 0) {
+            message('No codes are available right now :/');
+        } else {
+            activities.sort(activity => activity.time);
+            for (const activity of activities) {
+                root.appendChild(activityEle(activity));
+            }
         }
     }
 })();

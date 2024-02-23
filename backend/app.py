@@ -19,7 +19,7 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origin_regex=r"moz-extension://.*",
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers="*",
 )
 
@@ -63,6 +63,23 @@ def current_codes(db: sqlite3.Cursor=Depends(get_db)):
         })
     return {
         'activities': ret,
+    }
+
+@app.get('/api/codes/query')
+def query_codes(date: str, time: str, activity: str, space: str, db: sqlite3.Cursor=Depends(get_db)):
+    result = db.execute('SELECT code, result FROM code_results WHERE date = ? AND time = ? AND activity = ? AND space = ?', (date, time, activity, space))
+    codes = result.fetchall()
+    code_scores = {}
+    for code, success in codes:
+        if code not in code_scores:
+            code_scores[code] = 0
+        code_scores[code] += 1 if success else -1
+    return {
+        'date': date,
+        'time': time,
+        'space': space,
+        'activity': activity,
+        'codes': list(map(lambda c: {'code': c[0], 'score': c[1]}, code_scores.items()))
     }
 
 if __name__ == '__main__':

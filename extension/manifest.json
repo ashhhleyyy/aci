@@ -3,7 +3,7 @@
    "manifest_version": 2, 
    "name": "aci",
    "version": "0.0.1",
-   "description": "aci",
+   "description": "auto checkin",
    "content_scripts":[
       {
          "matches":  ["*://checkin.york.ac.uk/selfregistration"],

@@ -39,6 +39,18 @@
             WorkingDir = "/state";
           };
         };
+
+        extension = pkgs.stdenv.mkDerivation {
+          name = "aci-extension.zip";
+          inherit version;
+          src = ./extension;
+          phases = "installPhase";
+          nativeBuildInputs = [ pkgs.zip ];
+          installPhase = ''
+          cd $src/
+          zip -r $out *
+          '';
+        };
       };
       devShells.default = pkgs.mkShell {
         nativeBuildInputs = with pkgs; [

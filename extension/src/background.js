@@ -95,9 +95,9 @@ function handleMessage(message, sender) {
     } else if (message['type'] === 'create-popup') {
         const create = message['create'];
         create.url += '&tabId=' + sender.tab.id;
-        browser.windows.create(create);
+        chrome.windows.create(create);
     } else if (message['type'] === 'autofill-code') {
-        browser.tabs.sendMessage(message['tabId'], {
+        chrome.tabs.sendMessage(message['tabId'], {
             type: 'autofill-code',
             code: message['code'],
         });
@@ -106,11 +106,11 @@ function handleMessage(message, sender) {
     }
 }
 
-browser.webRequest.onBeforeRequest.addListener(interceptCode, {
+chrome.webRequest.onBeforeRequest.addListener(interceptCode, {
     urls: ['https://checkin.york.ac.uk/api/selfregistration/*/present'],
 }, ['requestBody']);
-browser.webRequest.onCompleted.addListener(interceptSubmit, {
+chrome.webRequest.onCompleted.addListener(interceptSubmit, {
     urls: ['https://checkin.york.ac.uk/api/selfregistration/*/present'],
 });
 
-browser.runtime.onMessage.addListener(handleMessage)
+chrome.runtime.onMessage.addListener(handleMessage)

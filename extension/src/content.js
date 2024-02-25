@@ -9,7 +9,7 @@ console.log('hello');
         const name = section.querySelector('.row:nth-child(2) > .col-md-4').innerText;
         const space = section.querySelector('.row:nth-child(4) > .col-md-4').innerText;
 
-        browser.runtime.sendMessage({
+        chrome.runtime.sendMessage({
             type: 'link-activity-details',
             activityId,
             date,
@@ -26,10 +26,10 @@ console.log('hello');
                 activity: name,
                 space,
             });
-            browser.runtime.sendMessage({
+            chrome.runtime.sendMessage({
                 type: 'create-popup',
                 create: {
-                    url: browser.runtime.getURL('src/popup.html') + '#' + params.toString(),
+                    url: chrome.runtime.getURL('src/popup.html') + '#' + params.toString(),
                     width: 360,
                     height: 480,
                     type: 'popup',
@@ -54,4 +54,4 @@ function handleMessage(message) {
     }
 }
 
-browser.runtime.onMessage.addListener(handleMessage);
+chrome.runtime.onMessage.addListener(handleMessage);

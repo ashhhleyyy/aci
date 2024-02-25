@@ -61,7 +61,7 @@
             window.close();
         }, 'warning');
         const submitButton = simpleButton(`Autofill ${code}`, function () {
-            browser.runtime.sendMessage({
+            chrome.runtime.sendMessage({
                 type: 'autofill-code',
                 code,
                 tabId,

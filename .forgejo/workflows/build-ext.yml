@@ -19,7 +19,7 @@ jobs:
       - name: Build extension
         run: "nix build .#extension"
       - name: Upload extension
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         with:
           name: aci-ext.zip
           path: result

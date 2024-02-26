@@ -289,3 +289,22 @@ td.code-bad {
 .button.warning {
     background-color: var(--warning);
 }
+
+.loading-spinner {
+    margin: 1.75rem 0;
+}
+
+.loading-spinner * {
+    display: inline-block;
+    transform-origin: center;
+    animation: spin 2000ms linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(360deg);
+    }
+}

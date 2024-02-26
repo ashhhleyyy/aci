@@ -86,6 +86,10 @@
         root.appendChild(ele);
     }
 
+    function removeLoading() {
+        document.querySelector('#loading').remove();
+    }
+
     if (window.location.hash.length >= 2) {
         const query = window.location.hash.substring(1);
         const queryParams = new URLSearchParams(query);
@@ -93,6 +97,7 @@
             message(`Something went wrong: ${e}`);
             console.error(e);
         });
+        removeLoading();
         if (!res.ok) {
             message('Server returned error code ' + res.status + ': ' + res.statusText, true);
             return;
@@ -113,6 +118,7 @@
             message(`Something went wrong: ${e}`);
             console.error(e);
         });
+        removeLoading();
         if (!res.ok) {
             message('Server returned error code ' + res.status + ': ' + res.statusText, true);
             return;

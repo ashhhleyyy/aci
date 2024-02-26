@@ -21,5 +21,11 @@
    },
    "browser_action": {
       "default_popup": "src/popup.html"
-   }
+   },
+   "browser_specific_settings": {
+    "gecko": {
+      "update_url": "https://git.ashhhleyyy.dev/ash/aci/raw/branch/main/addon_updates.json",
+      "id": "{1f6e8923-f08b-4ed9-8756-f336ed308be4}"
+    }
+  }
 }

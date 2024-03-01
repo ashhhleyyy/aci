@@ -3,4 +3,4 @@ from datetime import datetime
 
 def today() -> str:
     now = datetime.now()
-    return now.strftime('%A') + ' ' + str(now.day) + ' ' + now.strftime('%B')
+    return f"{now.strftime('%A')} {now.day:02} {now.strftime('%B')}"

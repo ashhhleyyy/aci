@@ -11,6 +11,7 @@
       }
    ],
    "permissions": [
+      "storage",
       "webRequest",
       "*://aci-api.ashhhleyyy.dev/*",
       "*://checkin.york.ac.uk/*"
@@ -21,6 +22,9 @@
    },
    "browser_action": {
       "default_popup": "src/popup.html"
+   },
+   "options_ui": {
+      "page": "src/config.html"
    },
    "browser_specific_settings": {
     "gecko": {

@@ -1,4 +1,4 @@
-(async function() {
+chrome.storage.sync.get(['enable_reject'], async function(config) {
     const root = document.querySelector('#root');
 
     function codeTable(codes) {
@@ -97,12 +97,39 @@
             message(`Something went wrong: ${e}`);
             console.error(e);
         });
-        removeLoading();
         if (!res.ok) {
+            removeLoading();
             message('Server returned error code ' + res.status + ': ' + res.statusText, true);
             return;
         }
         const activity = await res.json();
+
+        if (config.enable_reject) {
+            const rejectRes = await fetch(SERVER_URL + '/3p-proxy/reject?' + query).catch((e) => {
+                message(`Something went wrong: ${e}`);
+                console.error(e);
+            });
+            if (!rejectRes.ok) {
+                message('Warning: failed to fetch codes from reject');
+            } else {
+                const extraActivity = await rejectRes.json();
+                for (const code of extraActivity.codes) {
+                    let found = false;
+                    for (const code2 of activity.codes) {
+                        if (code.code === code2.code) {
+                            code2.score += code.score;
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        activity.codes.push(code);
+                    }
+                }
+            }
+        }
+
+        removeLoading();
         if (activity.codes.length === 0) {
             message('No codes are available right now :/');
         } else {
@@ -133,4 +160,4 @@
             }
         }
     }
-})();
+});

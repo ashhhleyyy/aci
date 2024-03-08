@@ -13,6 +13,7 @@ from aci.db import get_db
 from aci.migrate import run_migrations
 from aci.models import CodeSubmission
 from aci import utils
+from aci import proxy
 
 app = FastAPI()
 
@@ -81,6 +82,8 @@ def query_codes(date: str, time: str, activity: str, space: str, db: sqlite3.Cur
         'activity': activity,
         'codes': list(map(lambda c: {'code': c[0], 'score': c[1]}, code_scores.items()))
     }
+
+app.include_router(proxy.router)
 
 if __name__ == '__main__':
     run_migrations()

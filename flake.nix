@@ -13,10 +13,12 @@
         dependencies = ps: with ps; [
           fastapi
           uvicorn
+          aoihttp
         ];
         devDependencies = ps: with ps; [
           fastapi
           uvicorn
+          aiohttp
           python-lsp-server
         ];
         version = self.shortRev or self.dirtyShortDev or "dirty-inputs";

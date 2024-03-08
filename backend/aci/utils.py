@@ -3,4 +3,7 @@ from datetime import datetime
 
 def today() -> str:
     now = datetime.now()
-    return f"{now.strftime('%A')} {now.day:02} {now.strftime('%B')}"
+    return format_checkin_date(now)
+
+def format_checkin_date(dt: datetime):
+    return f"{dt.strftime('%A')} {dt.day:02} {dt.strftime('%B')}"

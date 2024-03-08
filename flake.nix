@@ -13,7 +13,7 @@
         dependencies = ps: with ps; [
           fastapi
           uvicorn
-          aoihttp
+          aiohttp
         ];
         devDependencies = ps: with ps; [
           fastapi

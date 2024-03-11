@@ -20,6 +20,7 @@
           fastapi
           uvicorn
           aiohttp
+          certifi
           python-lsp-server
         ];
         version = self.shortRev or self.dirtyShortDev or "dirty-inputs";

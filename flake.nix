@@ -14,6 +14,7 @@
           fastapi
           uvicorn
           aiohttp
+          certifi
         ];
         devDependencies = ps: with ps; [
           fastapi

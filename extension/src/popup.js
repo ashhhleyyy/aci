@@ -1,5 +1,25 @@
-chrome.storage.sync.get(['enable_reject'], async function(config) {
+chrome.storage.sync.get([
+    'enable_reject',
+    'enable_shrine'
+], async function(config) {
     const root = document.querySelector('#root');
+
+    function mergeCodes(activity, extraActivity) {
+        for (const code of extraActivity.codes) {
+            let found = false;
+            for (const code2 of activity.codes) {
+                if (code.code === code2.code) {
+                    code2.score += code.score;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                activity.codes.push(code);
+            }
+        }
+
+    }
 
     function codeTable(codes) {
         const table = document.createElement('table');
@@ -113,19 +133,20 @@ chrome.storage.sync.get(['enable_reject'], async function(config) {
                 message('Warning: failed to fetch codes from reject');
             } else {
                 const extraActivity = await rejectRes.json();
-                for (const code of extraActivity.codes) {
-                    let found = false;
-                    for (const code2 of activity.codes) {
-                        if (code.code === code2.code) {
-                            code2.score += code.score;
-                            found = true;
-                            break;
-                        }
-                    }
-                    if (!found) {
-                        activity.codes.push(code);
-                    }
-                }
+                mergeCodes(activity, extraActivity);
+            }
+        }
+
+        if (config.enable_shrine) {
+            const shrineRes = await fetch(SERVER_URL + '/3p-proxy/shrine-checkout?' + query).catch((e) => {
+                message(`Something went wrong: ${e}`);
+                console.error(e);
+            });
+            if (!shrineRes.ok) {
+                message('Warning: failed to fetch codes from checkout.theshrine.net');
+            } else {
+                const extraActivity = await shrineRes.json();
+                mergeCodes(activity, extraActivity);
             }
         }
 

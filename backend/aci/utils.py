@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 from datetime import datetime
 
+BAD_BOTS = [
+    'undici',
+    'curl/(.*)',
+]
+
 def today() -> str:
     now = datetime.now()
     return format_checkin_date(now)

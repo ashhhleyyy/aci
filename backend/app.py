@@ -2,9 +2,10 @@
 
 from typing import Union
 import hashlib
+import re
 import sqlite3
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 import uvicorn
@@ -23,6 +24,14 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers="*",
 )
+
+@app.middleware('http')
+async def badbots_block(req: Request, call_next):
+    ua = req.headers.get('User-Agent', '')
+    for bot in utils.BAD_BOTS:
+        if re.match(bot, ua):
+            return Response('forbidden', status_code=403)
+    return await call_next(req)
 
 @app.get('/')
 def index():

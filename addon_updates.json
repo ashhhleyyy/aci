@@ -13,6 +13,10 @@
                 {
                     "version": "0.2.0",
                     "update_link": "https://cdn.ashhhleyyy.dev/file/ashs-magic-bucket/extensions/aci/2f14f65a62c241d58b03-0.2.0.xpi"
+                },
+                {
+                    "version": "0.2.1",
+                    "update_link": "https://cdn.ashhhleyyy.dev/file/ashs-magic-bucket/extensions/aci/2f14f65a62c241d58b03-0.2.1.xpi"
                 }
             ]
         }

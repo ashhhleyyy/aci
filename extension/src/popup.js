@@ -113,7 +113,7 @@ chrome.storage.sync.get([
     if (window.location.hash.length >= 2) {
         const query = window.location.hash.substring(1);
         const queryParams = new URLSearchParams(query);
-        const res = await fetch(SERVER_URL + '/api/codes/query?' + query).catch((e) => {
+        const res = await fetch(SERVER_URL + '/api/codes/query?' + query, { headers: { 'user-agent': USER_AGENT } }).catch((e) => {
             message(`Something went wrong: ${e}`);
             console.error(e);
         });
@@ -125,7 +125,7 @@ chrome.storage.sync.get([
         const activity = await res.json();
 
         if (config.enable_reject) {
-            const rejectRes = await fetch(SERVER_URL + '/3p-proxy/reject?' + query).catch((e) => {
+            const rejectRes = await fetch(SERVER_URL + '/3p-proxy/reject?' + query, { headers: { 'user-agent': USER_AGENT } }).catch((e) => {
                 message(`Something went wrong: ${e}`);
                 console.error(e);
             });
@@ -138,7 +138,7 @@ chrome.storage.sync.get([
         }
 
         if (config.enable_shrine) {
-            const shrineRes = await fetch(SERVER_URL + '/3p-proxy/shrine-checkout?' + query).catch((e) => {
+            const shrineRes = await fetch(SERVER_URL + '/3p-proxy/shrine-checkout?' + query, { headers: { 'user-agent': USER_AGENT } }).catch((e) => {
                 message(`Something went wrong: ${e}`);
                 console.error(e);
             });
@@ -162,7 +162,7 @@ chrome.storage.sync.get([
             }
         }
     } else {
-        const res = await fetch(SERVER_URL + '/api/codes').catch((e) => {
+        const res = await fetch(SERVER_URL + '/api/codes', { headers: { 'user-agent': USER_AGENT } }).catch((e) => {
             message(`Something went wrong: ${e}`);
             console.error(e);
         });

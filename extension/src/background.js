@@ -51,6 +51,7 @@ function interceptSubmit(details) {
         method: 'POST',
         headers: {
             'content-type': 'application/json',
+            'user-agent': 'Mozilla/5.0 (compatible) aci-extension/1.0 (+https://git.ashhhleyyy.dev/ash/aci)',
         },
         body: JSON.stringify({
             code: activity.code,

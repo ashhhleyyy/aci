@@ -93,6 +93,33 @@ def query_codes(date: str, time: str, activity: str, space: str, db: sqlite3.Cur
         'codes': list(map(lambda c: {'code': c[0], 'score': c[1]}, code_scores.items()))
     }
 
+@app.get('/api/stats')
+def stats(db: sqlite3.Cursor=Depends(get_db)):
+    db.execute('SELECT COUNT(DISTINCT code) FROM code_results;')
+    unique, = db.fetchone()
+    db.execute('SELECT COUNT(*) FROM code_results;')
+    total, = db.fetchone()
+    db.execute('SELECT COUNT(*) FROM code_results WHERE result = true;')
+    correct, = db.fetchone()
+    db.execute('SELECT COUNT(*) FROM code_results WHERE result = false;')
+    incorrect, = db.fetchone()
+    db.execute('SELECT COUNT(*) FROM (SELECT DISTINCT date, time, space, activity FROM code_results);')
+    total_activities, = db.fetchone()
+
+    return {
+        'codes': {
+            'unique': unique,
+            'total': total,
+            'attempts': {
+                'correct': correct,
+                'incorrect': incorrect,
+            },
+        },
+        'activities': {
+            'total': total_activities,
+        }
+    }
+
 app.include_router(proxy.router)
 
 if __name__ == '__main__':

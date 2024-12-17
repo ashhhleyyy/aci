@@ -34,6 +34,6 @@ in
           ${pkgs.aci-backend}/bin/app.py
         '';
       };
-    }
+    };
   };
 }

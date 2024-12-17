@@ -21,7 +21,7 @@ in
     systemd.services.aci-backend = {
       description = "aci server";
       environment = {
-        PORT = "${cfg.port}";
+        PORT = toString cfg.port;
       };
       serviceConfig = {
         Type = "simple";

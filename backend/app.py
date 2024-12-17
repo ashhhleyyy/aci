@@ -2,6 +2,7 @@
 
 from typing import Union
 import hashlib
+import os
 import re
 import sqlite3
 
@@ -96,4 +97,4 @@ app.include_router(proxy.router)
 
 if __name__ == '__main__':
     run_migrations()
-    uvicorn.run(app, host='0.0.0.0')
+    uvicorn.run(app, host='0.0.0.0', port=int(os.getenv("PORT", '8000')))

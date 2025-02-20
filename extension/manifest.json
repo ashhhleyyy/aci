@@ -2,7 +2,7 @@
 {
    "manifest_version": 2, 
    "name": "aci",
-   "version": "0.3.0",
+   "version": "0.3.1",
    "description": "auto checkin",
    "content_scripts":[
       {

@@ -18,7 +18,6 @@ chrome.storage.sync.get([
                 activity.codes.push(code);
             }
         }
-
     }
 
     function codeTable(codes) {
@@ -159,6 +158,7 @@ chrome.storage.sync.get([
             const topCode = activity.codes[0];
             if (topCode.score >= -1) {
                 root.appendChild(submitButtons(topCode.code, parseInt(queryParams.get('tabId'))));
+                root.classList.add('with-buttons');
             }
         }
     } else {

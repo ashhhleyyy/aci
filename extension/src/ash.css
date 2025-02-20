@@ -95,6 +95,10 @@ h6::before {
     background-color: var(--background-transparent);
 }
 
+.content.with-buttons {
+    margin-bottom: 48px;
+}
+
 .content img {
     max-width: 100%;
     align-self: center;

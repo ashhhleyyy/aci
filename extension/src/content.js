@@ -19,6 +19,7 @@ console.log('hello');
         });
 
         const submitButton = section.querySelector('.selfregistration-changestatus');
+        if (!submitButton) continue;
         submitButton.addEventListener('click', async function(event) {
             const params = new URLSearchParams({
                 date,

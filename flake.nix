@@ -20,12 +20,9 @@
           uvicorn
           aiohttp
           certifi
+          setuptools
         ];
-        devDependencies = ps: with ps; [
-          fastapi
-          uvicorn
-          aiohttp
-          certifi
+        devDependencies = ps: with ps; (dependencies ps) ++ [
           python-lsp-server
         ];
         version = self.shortRev or self.dirtyShortDev or "dirty-inputs";
@@ -37,6 +34,7 @@
           inherit version;
           propagatedBuildInputs = dependencies pkgs.python311Packages;
           src = ./backend;
+          pyproject = true;
         };
 
         aci-backend = self.packages.${system}.default;

@@ -29,10 +29,10 @@
       in
     {
       packages = {
-        default = pkgs.python311Packages.buildPythonApplication {
+        default = pkgs.python314Packages.buildPythonApplication {
           pname = "aci-backend";
           inherit version;
-          propagatedBuildInputs = dependencies pkgs.python311Packages;
+          propagatedBuildInputs = dependencies pkgs.python314Packages;
           src = ./backend;
           pyproject = true;
         };
@@ -63,7 +63,7 @@
       };
       devShells.default = pkgs.mkShell {
         nativeBuildInputs = with pkgs; [
-          (python311.withPackages devDependencies)
+          (python314.withPackages devDependencies)
         ];
       };
     });
